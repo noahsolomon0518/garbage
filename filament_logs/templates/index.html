@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filament Log</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .fancy-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .search-button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+
+        .search-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f5f5f5;
+            z-index: 9999;
+        }
+
+        #search-input {
+            width: calc(100% - 40px);
+            max-width: 400px;
+            border: 2px solid #4CAF50;
+            border-radius: 5px;
+            font-size: 16px;
+            padding: 10px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+        .search-button:hover {
+            background-color: #45a049;
+        }
+        
+        /* Add a link to Google Fonts to import the Montserrat font */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+        
+        h1 {
+            text-align: center;
+        }
+        
+        h2 {
+            margin-top: 30px;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        li.item:not([style*="display: block"]) {
+            display: none;
+        }
+        
+        
+        .form-container {
+            margin-top: 20px;
+        }
+        
+        .form-container input[type="text"] {
+            padding: 5px;
+            width: 300px;
+        }
+        
+        .form-container input[type="submit"] {
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .form-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var searchInput = document.getElementById('search-input');
+            var items = document.getElementsByClassName('item');
+            var searchQuery = searchInput.value.toLowerCase();
+                
+                for (var i = 0; i < items.length; i++) {
+                    var item = items[i];
+                    var itemName = item.innerText.toLowerCase();
+
+                    if (itemName.includes(searchQuery) || searchQuery == "") {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            searchInput.addEventListener('keydown', function () {
+                var searchQuery = searchInput.value.toLowerCase();
+                
+                for (var i = 0; i < items.length; i++) {
+                    var item = items[i];
+                    var itemName = item.innerText.toLowerCase();
+
+                    if (itemName.includes(searchQuery) || searchQuery == "") {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1 class = "fancy-title">Filament Log</h1>
+
+    
+    <ul>
+        {% for item in items %}
+        <li class = "item"><a href="/item/{{ item }}"> {{ item }} </a></li>
+        {% endfor %}
+    </ul>
+    <form style="width: 100%;" method="GET" action="/">
+        <input type="text" id="search-input" class = "search-container" name="search_query" placeholder="Search for items" value="{{ search_query }}">
+    </form>
+    
+    <div class="form-container">
+        <h2>Add New Item:</h2>
+        <form method="POST" action="/add_item">
+            <input type="text" name="item" placeholder="Enter item">
+            <input type="submit" value="Add Item">
+        </form>
+    </div>
+</body>
+</html>

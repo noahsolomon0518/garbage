@@ -1,0 +1,15 @@
+int i = 0;
+if(i < 1){
+    print("HELLO WORLD");
+}
+
+if   (x == 32)
+{
+    print("yoyo", "wahts");
+}
+
+
+function () {
+
+    print("thiss is funciton");
+}

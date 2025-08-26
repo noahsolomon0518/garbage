@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Filament Details</title>
+        <style>
+            /* CSS styles for the page layout */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+    
+            h1 {
+                text-align: center;
+            }
+    
+            .back-button {
+                margin-bottom: 20px;
+                text-align: center;
+            }
+    
+            .back-button a {
+                display: inline-block;
+                padding: 5px 10px;
+                background-color: #4CAF50;
+                color: white;
+                text-decoration: none;
+                border-radius: 5px;
+            }
+    
+            .back-button a:hover {
+                background-color: #45a049;
+            }
+    
+            .details-container {
+                margin-top: 30px;
+            }
+    
+            .details-row {
+                display: flex;
+                margin-bottom: 10px;
+            }
+    
+            .details-label {
+                width: 120px;
+                font-weight: bold;
+            }
+    
+            .details-value {
+                flex-grow: 1;
+            }
+    
+            .product-image {
+                text-align: center;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Filament Details</h1>
+    
+        <div class="back-button">
+            <a href="/">Back</a>
+        </div>
+    
+        <div class="details-container">
+            <h2>Details for {{ item }}</h2>
+            <div class="details-row">
+                <span class="details-label">Name:</span>
+                <span class="details-value">{{ item }}</span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">Link:</span>
+                <span class="details-value"><a href="{{ link }}">{{ link }}</a></span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">Price:</span>
+                <span class="details-value">{{ price }}</span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">Temperature:</span>
+                <span class="details-value">{{ temperature }}</span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">Tolerance:</span>
+                <span class="details-value">{{ tolerance }}</span>
+            </div>
+            <div class="product-image">
+                <img src="{{ image_url }}" alt="Product Image">
+            </div>
+        </div>
+    </body>
+</html>
